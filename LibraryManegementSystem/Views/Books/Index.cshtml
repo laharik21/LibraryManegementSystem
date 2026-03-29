@@ -1,0 +1,36 @@
+﻿@model IEnumerable<LibraryManagementSystem.Models.Book>
+
+<h2>Books List</h2>
+
+<!-- SEARCH -->
+<form method="get">
+    <input type="text" name="searchString" placeholder="Search by title" />
+    <button type="submit">Search</button>
+</form>
+
+<br />
+
+<a href="/Books/Create">Add New Book</a>
+
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Author</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.Title</td>
+            <td>@item.Author</td>
+            <td>@(item.IsIssued ? "Issued" : "Available")</td>
+            <td>
+                <a href="/Books/Edit/@item.Id">Edit</a> |
+                <a href="/Books/Delete/@item.Id">Delete</a>
+            </td>
+        </tr>
+    }
+
+</table>
